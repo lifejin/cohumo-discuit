@@ -95,9 +95,17 @@ const Footer = () => {
               target="_blank"
               rel="noopener"
             >
-              Source code
+              Cohumo on GitHub
             </a>
           )}
+          <a
+            href="https://github.com/discuitnet/discuit"
+            className="footer-item"
+            target="_blank"
+            rel="noopener"
+          >
+            Discuit on GitHub
+          </a>
         </div>
         <div className="footer-col">
           <div className="footer-title">Policies</div>
@@ -119,14 +127,6 @@ const Footer = () => {
           <Link className="footer-item" to="/rights-report">
             Rights report
           </Link>
-          <a
-            className="footer-item"
-            href="https://github.com/discuitnet/discuit"
-            target="_blank"
-            rel="noopener"
-          >
-            Discuit upstream
-          </a>
         </div>
       </div>
     </footer>

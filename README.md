@@ -6,7 +6,7 @@ the network service under the GNU Affero General Public License v3.0.
 
 - Upstream project: [discuitnet/discuit](https://github.com/discuitnet/discuit)
 - Upstream baseline: [`2974011`](https://github.com/discuitnet/discuit/commit/297401134fd9d102e40a275606d0e384e1eb6eb3)
-- Cohumo source snapshot: `a8921dc28ec2e47d5e9c746f54b21c776e005e10`
+- Cohumo source snapshot: `175f75feb00f467119995ce06bbd85df1039104b`
 - Snapshot date: 2026-07-16
 - Modification notice: [NOTICE.md](NOTICE.md)
 

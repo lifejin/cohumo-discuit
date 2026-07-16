@@ -11,11 +11,11 @@ const MiniFooter = () => {
       <Link to="/guidelines">Guidelines</Link>
       {import.meta.env.VITE_GITHUBURL && (
         <a href={import.meta.env.VITE_GITHUBURL} target="_blank" rel="noopener">
-          Source code
+          Cohumo on GitHub
         </a>
       )}
       <a href="https://github.com/discuitnet/discuit" target="_blank" rel="noopener">
-        Discuit upstream
+        Discuit on GitHub
       </a>
       <a href={`mailto:${import.meta.env.VITE_EMAILCONTACT}`}>Contact</a>
       <span>
