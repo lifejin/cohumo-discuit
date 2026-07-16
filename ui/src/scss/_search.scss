@@ -1,0 +1,27 @@
+@use 'mixins';
+
+.page-search {
+    .posts {
+        overflow: hidden;
+    }
+    .sidebar-right {
+        > * {
+            margin-bottom: var(--card-margin);
+        }
+    }
+    .search-content {
+        width: 100%;
+        margin-bottom: var(--card-margin);
+        @include mixins.mobile() {
+            padding: 0 var(--gap-edge);
+        }
+        p {
+            margin: 0;
+            font-size: var(--fs-l);
+            font-weight: 600;
+            color: var(--color-text-light);
+        }
+    }
+    &.is-mobile {
+    }
+}

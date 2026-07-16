@@ -1,0 +1,45 @@
+siteName: Cohumo
+siteDescription: 커뮤니티 유머와 짤을 한곳에 모아 보는 곳.
+emailContact: lifejin.contact@gmail.com
+twitterURL:
+discordURL:
+githubURL: https://github.com/discuitnet/discuit
+substackURL:
+
+isDevelopment: true
+devEmailVerification: true
+useHttpCookies: true
+hmacSecret: local-development-secret-change-before-production
+noLogToFile: true
+csrfOff: false
+
+addr: :8080
+sessionCookieName: SID
+
+# MariaDB configuration. Matches docker-compose.dev.yml.
+dbAddr: 127.0.0.1:3307
+dbUser: discuit
+dbPassword: discuit
+dbName: discuit
+
+# Redis configuration. Matches docker-compose.dev.yml.
+redisAddress: 127.0.0.1:6379
+
+# ReCAPTCHA or hCaptcha secret and site-key. Empty disables captcha checks.
+captchaSecret:
+captchaSiteKey:
+disableRateLimits: true
+
+# TLS certificate key-pair paths. Empty means plain HTTP.
+certFile:
+keyFile:
+
+defaultFeedSort: hot
+disableForumCreation: true
+forumCreationReqPoints: 10
+maxForumsPerUser: 10
+mediaUploadReqPoints: 0
+newUserPointsThreshold: 10
+newUserAgeThreshold: 604800
+imagesFolderPath: images
+maxImagesPerPost: 10

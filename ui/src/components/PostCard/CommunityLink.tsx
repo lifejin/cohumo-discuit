@@ -1,0 +1,40 @@
+import clsx from 'clsx';
+import { Link } from 'react-router-dom';
+import { Community } from '../../serverTypes';
+import CommunityProPic from '../CommunityProPic';
+
+export interface CommunityLinkProps {
+  className?: string;
+  target?: HTMLAnchorElement['target'];
+  name: string;
+  displayName?: string;
+  proPic?: Community['proPic'];
+  noLink?: boolean;
+}
+
+const CommunityLink = ({
+  className,
+  target = '_self',
+  name,
+  displayName,
+  proPic,
+  noLink = false,
+}: CommunityLinkProps) => {
+  const label = displayName || name;
+  const children = [
+    <CommunityProPic proPic={proPic || null} name={label} key="1" />,
+    <span key="2">{label}</span>,
+  ];
+  const _className = clsx('community-link', className);
+  if (noLink) {
+    return <div className={_className}>{children}</div>;
+  } else {
+    return (
+      <Link className={_className} to={`/${name}`} target={target}>
+        {children}
+      </Link>
+    );
+  }
+};
+
+export default CommunityLink;

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /search?q=*
+Disallow: /*/modtools/*
+
+Sitemap: https://cohumo.com/sitemap.xml
+

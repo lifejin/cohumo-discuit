@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+    <!-- If any assets are changed the service worker cache name must be updated. -->
+    <head>
+        <meta charset="UTF-8" />
+        <title>Cohumo | 커뮤니티 유머와 짤을 한곳에</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="dark light" />
+        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="rgb(32, 32, 32)" media="(prefers-color-scheme: dark)" />
+        <meta
+            name="description"
+            content="인터넷 곳곳의 재미있는 커뮤니티 유머와 짤을 한곳에서 편하게 만나보세요."
+        />
+        <link rel="canonical" href="https://cohumo.com/" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-touch-fullscreen" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Cohumo" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://cohumo.com/" />
+        <meta property="og:title" content="Cohumo | 커뮤니티 유머와 짤을 한곳에" />
+        <meta property="og:image" content="./src/assets/imgs/banner-og-image.jpg" />
+        <meta
+            property="og:description"
+            content="인터넷 곳곳의 재미있는 커뮤니티 유머와 짤을 한곳에서 편하게 만나보세요."
+        />
+        <meta property="og:site_name" content="Cohumo" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="Cohumo | 커뮤니티 유머와 짤을 한곳에"
+        />
+        <meta
+            name="twitter:description"
+            content="인터넷 곳곳의 재미있는 커뮤니티 유머와 짤을 한곳에서 편하게 만나보세요."
+        />
+        <meta name="twitter:image" content="./src/assets/imgs/banner-og-image.jpg" />
+        <script>
+            (() => {
+                if ('onbeforeinstallprompt' in window) {
+                    window.addEventListener('beforeinstallprompt', (e) => {
+                        e.preventDefault();
+                        if (!window.appData) window.appData = {};
+                        window.appData.deferredInstallPrompt = e;
+                    });
+                }
+            })();
+            (() => {
+                const theme =
+                    localStorage.getItem('theme') ??
+                    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                        ? 'dark'
+                        : 'light');
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('theme-dark');
+                }
+
+                function changeMetaColorTheme(theme = 'light') {
+                    Array.from(document.head.querySelectorAll('meta[name="theme-color"]')).forEach(
+                        (item) => item.remove()
+                    );
+                    const meta = document.createElement('meta');
+                    meta.setAttribute('name', 'theme-color');
+                    meta.setAttribute(
+                        'content',
+                        getComputedStyle(document.documentElement).getPropertyValue('--color-bg')
+                    );
+                    document.head.appendChild(meta);
+                }
+                changeMetaColorTheme(theme);
+            })();
+            (() => {
+                const mode = '%MODE%'; // Supported by Vite.
+                if ('serviceWorker' in navigator && mode === 'production') {
+                    try {
+                        console.log('Registering the service-worker');
+                        navigator.serviceWorker.register('/service-worker.js', { scope: '/' });
+                    } catch (error) {
+                        console.error(error);
+                    }
+                }
+            })();
+        </script>
+        <link
+            rel="icon"
+            href="/favicon.ico?v=3"
+            type="image/x-icon"
+            sizes="16x16 32x32 48x48 64x64 128x128 256x256"
+        />
+        <link rel="shortcut icon" href="/favicon.ico?v=3" type="image/x-icon" />
+        <link rel="mask-icon" href="/favicon.png?v=2" color="#6b02f2" />
+        <link rel="apple-touch-icon" href="/logo-manifest-512.png?v=2" />
+    </head>
+    <body>
+        <noscript>Please enable javascript to continue.</noscript>
+        <div class="pull-to-refresh">
+            <div class="pull-to-refresh-target"></div>
+        </div>
+        <div id="root"></div>
+        <div id="modal-root"></div>
+        <div id="snacks-root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>
