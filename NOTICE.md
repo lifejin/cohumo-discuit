@@ -16,7 +16,7 @@ This repository is a modified version of Discuit.
 - Service: https://cohumo.com
 - Modified by: Cohumo project contributors
 - Modification period: 2026-03-25 through 2026-07-16
-- Published source snapshot: `890316f6717237341b11edf88e4d80e0baff3d64`
+- Published source snapshot: `a8921dc28ec2e47d5e9c746f54b21c776e005e10`
 
 The modified version includes, among other changes:
 

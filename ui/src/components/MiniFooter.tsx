@@ -9,8 +9,13 @@ const MiniFooter = () => {
       <Link to="/delete-account">Delete account</Link>
       <Link to="/rights-report">Rights report</Link>
       <Link to="/guidelines">Guidelines</Link>
-      <a href="https://docs.discuit.org/" target="_blank" rel="noopener">
-        Docs
+      {import.meta.env.VITE_GITHUBURL && (
+        <a href={import.meta.env.VITE_GITHUBURL} target="_blank" rel="noopener">
+          Source code
+        </a>
+      )}
+      <a href="https://github.com/discuitnet/discuit" target="_blank" rel="noopener">
+        Discuit upstream
       </a>
       <a href={`mailto:${import.meta.env.VITE_EMAILCONTACT}`}>Contact</a>
       <span>

@@ -95,7 +95,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener"
             >
-              Github
+              Source code
             </a>
           )}
         </div>
@@ -121,11 +121,11 @@ const Footer = () => {
           </Link>
           <a
             className="footer-item"
-            href="https://docs.discuit.org/"
+            href="https://github.com/discuitnet/discuit"
             target="_blank"
             rel="noopener"
           >
-            Documentation
+            Discuit upstream
           </a>
         </div>
       </div>
